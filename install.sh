@@ -1,15 +1,15 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-HOOK_SCRIPT="$HOME/.claude/chewbacca_hook.py"
-SOUNDS_DIR="$HOME/.claude/chewbacca"
+HOOK_SCRIPT="$HOME/.claude/defensive_hook.py"
+SOUNDS_DIR="$HOME/.claude/negative-sounds"
 SETTINGS="$HOME/.claude/settings.json"
 
-echo "Installing chewbacca-hook..."
+echo "Installing defensive-hook..."
 
 # Copy hook script
-cp chewbacca_hook.py "$HOOK_SCRIPT"
-echo "  Copied chewbacca_hook.py -> $HOOK_SCRIPT"
+cp defensive_hook.py "$HOOK_SCRIPT"
+echo "  Copied defensive_hook.py -> $HOOK_SCRIPT"
 
 # Create sounds directory
 mkdir -p "$SOUNDS_DIR"
@@ -17,11 +17,11 @@ echo "  Created sounds dir: $SOUNDS_DIR"
 
 # Wire up the hook in settings.json
 if [ ! -f "$SETTINGS" ]; then
-  echo '{"hooks":{"Stop":[{"hooks":[{"type":"command","command":"python3 ~/.claude/chewbacca_hook.py"}]}]}}' > "$SETTINGS"
+  echo '{"hooks":{"Stop":[{"hooks":[{"type":"command","command":"python3 ~/.claude/defensive_hook.py"}]}]}}' > "$SETTINGS"
   echo "  Created $SETTINGS with hook"
 else
   # Check if already installed
-  if grep -q "chewbacca_hook.py" "$SETTINGS"; then
+  if grep -q "defensive_hook.py" "$SETTINGS"; then
     echo "  Hook already present in $SETTINGS, skipping"
   else
     python3 - "$SETTINGS" <<'EOF'
@@ -41,7 +41,7 @@ if group is None:
 
 group.setdefault("hooks", []).append({
     "type": "command",
-    "command": "python3 ~/.claude/chewbacca_hook.py"
+    "command": "python3 ~/.claude/defensive_hook.py"
 })
 
 with open(path, "w") as f:
@@ -57,5 +57,5 @@ echo ""
 echo "Done! Drop .mp3 / .wav / .aiff files into:"
 echo "  $SOUNDS_DIR"
 echo ""
-echo "If the folder is empty, the fallback is: say -v Trinoids 'RRRAAAWWWRR'"
-echo "Growls fire automatically after any reply to negative feedback."
+echo "If the folder is empty, the fallback is: say -v Trinoids 'negative feedback detected'"
+echo "Sounds fire automatically after any reply to negative feedback."

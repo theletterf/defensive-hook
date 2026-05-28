@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
-Claude Code Stop hook: plays a random Chewbacca growl when negative feedback is detected.
+Claude Code Stop hook: plays a random sound when negative feedback is detected.
 
-Drop sound files into ~/.claude/chewbacca/ and one will be picked at random.
+Drop sound files into ~/.claude/negative-sounds/ and one will be picked at random.
 Falls back to macOS `say -v Trinoids` if the folder is empty or missing.
 """
 
@@ -14,7 +14,7 @@ import re
 import subprocess
 import sys
 
-SOUNDS_DIR = os.path.expanduser("~/.claude/chewbacca/")
+SOUNDS_DIR = os.path.expanduser("~/.claude/negative-sounds/")
 
 # Individual negative words (score +1 each)
 _NEGATIVE_WORDS = frozenset({
@@ -77,14 +77,14 @@ def _is_negative(text: str) -> bool:
     return score >= 2
 
 
-def _growl() -> None:
+def _play() -> None:
     sounds = glob.glob(os.path.join(SOUNDS_DIR, "*"))
     if sounds:
         subprocess.Popen(["afplay", random.choice(sounds)],
                          stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     else:
-        # Fallback: macOS text-to-speech with alien voice
-        subprocess.Popen(["say", "-v", "Trinoids", "RRRAAAWWWRR mmmnnngghh"],
+        # Fallback: macOS text-to-speech
+        subprocess.Popen(["say", "-v", "Trinoids", "negative feedback detected"],
                          stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
 
@@ -95,7 +95,7 @@ def main() -> None:
         return
     transcript_path = payload.get("transcript_path")
     if _is_negative(_last_user_text(transcript_path)):
-        _growl()
+        _play()
 
 
 if __name__ == "__main__":

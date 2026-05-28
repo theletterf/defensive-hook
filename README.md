@@ -1,6 +1,6 @@
-# chewbacca-hook
+# defensive-hook
 
-A [Claude Code](https://claude.ai/code) hook that plays a random Chewbacca growl whenever you give negative feedback.
+A [Claude Code](https://claude.ai/code) hook that plays a random sound whenever you give negative feedback.
 
 Built as a `Stop` hook — it fires after every Claude reply, reads the last user message from the session transcript, scores it for negative sentiment, and plays a sound if the score is high enough.
 
@@ -13,21 +13,21 @@ Built as a `Stop` hook — it fires after every Claude reply, reads the last use
 ## Install
 
 ```bash
-git clone https://github.com/theletterf/chewbacca-hook.git
-cd chewbacca-hook
+git clone https://github.com/theletterf/defensive-hook.git
+cd defensive-hook
 bash install.sh
 ```
 
 The installer:
-1. Copies `chewbacca_hook.py` to `~/.claude/`
-2. Creates `~/.claude/chewbacca/` (the sounds folder)
+1. Copies `defensive_hook.py` to `~/.claude/`
+2. Creates `~/.claude/negative-sounds/` (the sounds folder)
 3. Adds the hook to `~/.claude/settings.json`
 
 ## Add sounds
 
-Drop any `.mp3`, `.wav`, or `.aiff` files into `~/.claude/chewbacca/`. One is picked at random on each trigger.
+Drop any `.mp3`, `.wav`, or `.aiff` files into `~/.claude/negative-sounds/`. One is picked at random on each trigger.
 
-If the folder is empty, the hook falls back to macOS `say -v Trinoids "RRRAAAWWWRR mmmnnngghh"`.
+If the folder is empty, the hook falls back to macOS `say -v Trinoids "negative feedback detected"`.
 
 ## How it works
 
@@ -38,7 +38,7 @@ Sentiment is scored with a keyword model — no external dependencies, no API ca
 | Negative phrase (e.g. `"not what i asked"`) | +2 |
 | Negative word (e.g. `"wrong"`, `"broken"`) | +1 |
 
-A score ≥ 2 triggers the growl. Single ambiguous words (like `"no"` alone) don't fire; combinations and phrases do.
+A score ≥ 2 triggers the sound. Single ambiguous words (like `"no"` alone) don't fire; combinations and phrases do.
 
 ### Trigger phrases
 
@@ -52,8 +52,8 @@ A score ≥ 2 triggers the growl. Single ambiguous words (like `"no"` alone) don
 
 If you prefer not to run the script:
 
-1. Copy `chewbacca_hook.py` to `~/.claude/chewbacca_hook.py`
-2. Create `~/.claude/chewbacca/` and add your sound files
+1. Copy `defensive_hook.py` to `~/.claude/defensive_hook.py`
+2. Create `~/.claude/negative-sounds/` and add your sound files
 3. Add this to the `Stop` hooks in `~/.claude/settings.json`:
 
 ```json
@@ -64,7 +64,7 @@ If you prefer not to run the script:
         "hooks": [
           {
             "type": "command",
-            "command": "python3 ~/.claude/chewbacca_hook.py"
+            "command": "python3 ~/.claude/defensive_hook.py"
           }
         ]
       }
