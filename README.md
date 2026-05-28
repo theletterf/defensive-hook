@@ -1,6 +1,6 @@
 # defensive-hook
 
-A [Claude Code](https://claude.ai/code) hook that plays a random sound whenever you give negative feedback.
+I sometimes long for audio feedback when interacting with Claude, so I've made a Claude Code hook that makes Claude reply to negative feedback with sounds from a folder. You can use any sound you want.
 
 [![defensive-hook demo](https://img.youtube.com/vi/NtONyxbbAi0/0.jpg)](https://www.youtube.com/watch?v=NtONyxbbAi0)
 
