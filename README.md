@@ -2,6 +2,8 @@
 
 A [Claude Code](https://claude.ai/code) hook that plays a random sound whenever you give negative feedback.
 
+[![defensive-hook demo](https://img.youtube.com/vi/NtONyxbbAi0/0.jpg)](https://www.youtube.com/watch?v=NtONyxbbAi0)
+
 Built as a `Stop` hook — it fires after every Claude reply, reads the last user message from the session transcript, scores it for negative sentiment, and plays a sound if the score is high enough.
 
 ## Requirements
